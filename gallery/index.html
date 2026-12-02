@@ -1,316 +1,230 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("linen-theme-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute("content", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>TETice 的图片库 - TETice&#39;s Page</title>
+  <link rel="icon" type="image/x-icon" href="/img/logo-mark.svg" />
   
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-l10n-zh="TETice 的图片库 | TETice&#39;s Page" data-l10n-en="TETice Gallery | TETice&#39;s Page">TETice 的图片库 | TETice's Page</title>
-<meta
-  name="description"
-  content="集中整理旅行、截图和文章配图的图库页面。"
-  data-l10n-content-zh="集中整理旅行、截图和文章配图的图库页面。"
-  data-l10n-content-en="A gallery page that gathers travel shots, screenshots, and article images.">
-<meta name="generator" content="Hexo">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/img/logo-mark.svg" type="image/svg+xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="TETice&#39;s Page" href="/feed.xml" />
+  
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  
+  <meta name="description" content="集中整理旅行、截图和文章配图的图库页面。" />
+  
+<link rel="canonical" href="https://tetice.github.io/gallery/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TETice 的图片库">
+<meta property="og:url" content="https://tetice.github.io/gallery/">
+<meta property="og:site_name" content="TETice&#39;s Page">
+<meta property="og:description" content="集中整理旅行、截图和文章配图的图库页面。">
+<meta property="og:locale" content="zh-CN">
 
-  <link rel="alternate" type="application/atom+xml" title="TETice's Page" href="/feed.xml">
+<meta property="og:image" content="https://tetice.github.io/img/gallery-cover.svg">
 
-<link rel="stylesheet" href="/css/main.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TETice 的图片库">
+<meta name="twitter:description" content="集中整理旅行、截图和文章配图的图库页面。">
 
-</head>
-<body
-  class="is-inner"
-  data-site-lang="zh-CN"
-  data-default-lang="zh-CN"
-  data-supported-langs="zh-CN,en">
-  <div class="page-frame">
-    
+<meta name="twitter:image" content="https://tetice.github.io/img/gallery-cover.svg">
 
-<header class="nav-header is-post" id="site-header">
+
+
+
+  
+  
+  
+  
+  <link rel="stylesheet" href="/linen-theme/css/post.css?v=undefined" />
+  
+  
+  <!-- stylesheets list from _config.yml -->
+  
+  <link rel="stylesheet" href="/linen-theme/css/linen.css?v=undefined" />
+   
+  <noscript><link rel="stylesheet" href="/linen-theme/css/noscript.css?v=undefined" /></noscript>
+  
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body class="">
+  <div id="page-top"></div>
+  <a class="skip-to-content" href="#content-inner">跳至正文</a>
+  
+
+
+<header class="nav-header">
   <div class="header-inner">
-    <div class="header-left">
-      <a class="title" href="/" aria-label="TETice's Page">TETice's Page</a>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        data-menu-toggle
-        aria-expanded="false"
-        aria-label="打开导航"
-        data-l10n-aria-label-zh="打开导航"
-        data-l10n-aria-label-en="Open menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div class="nav-panel" data-menu-panel>
-        <nav class="navItems" aria-label="主导航" data-l10n-aria-label-zh="主导航" data-l10n-aria-label-en="Primary navigation">
-          
-            
-            
-            <a
-              class="navItem "
-              href="/archives/"
-              data-l10n-zh="归档"
-              data-l10n-en="Archive">归档</a>
-          
-            
-            
-            <a
-              class="navItem active"
-              href="/gallery/"
-              data-l10n-zh="图库"
-              data-l10n-en="Gallery">图库</a>
-          
-            
-            
-            <a
-              class="navItem "
-              href="/about/"
-              data-l10n-zh="关于我"
-              data-l10n-en="About">关于我</a>
-          
-        </nav>
+    <a class="title default-logo" href="/" title="TETice&#39;s Page" aria-label="TETice&#39;s Page" style="">TETice&#39;s Page</a>
+    <div class="right">
+      <nav class="navItems" aria-label="导航">
+        
+        <a class="navItem" href="/archives/">归档</a>
+        
+        <a class="navItem active" aria-current="page" href="/gallery/">图库</a>
+        
+        <a class="navItem" href="/about/">关于我</a>
+        
+      </nav>
+      <div class="buttonSet">
+        
+        
+        
+        
+        <a class="button github" href="https://github.com/TETice" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"></a>
+        
+        
+          <a class="button rss" href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS"></a>
+        
+        
+        <button
+          type="button"
+          id="theme-toggle"
+          class="button theme-toggle"
+          title="切换浅色/深色主题"
+          aria-label="切换浅色/深色主题"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.25" />
+            <path d="M12 2.5v2.25M12 19.25v2.25M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2.5 12h2.25M19.25 12h2.25M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.354 15.354A8.5 8.5 0 0 1 8.646 3.646 8.5 8.5 0 1 0 20.354 15.354z" />
+          </svg>
+        </button>
+        
+        
       </div>
-    </div>
-
-    <div class="buttonSet">
-      <div
-        class="lang-switch"
-        role="group"
-        aria-label="语言切换"
-        data-l10n-aria-label-zh="语言切换"
-        data-l10n-aria-label-en="Language switch">
-        <button class="lang-option" type="button" data-set-lang="zh-CN" aria-pressed="true">中</button>
-        <button class="lang-option" type="button" data-set-lang="en" aria-pressed="false">EN</button>
-      </div>
-
-      
-        <a class="button rss" href="/feed.xml" target="_blank" rel="noopener" aria-label="RSS">RSS</a>
-      
-
-      
     </div>
   </div>
 </header>
-
-    <main class="site-main">
+  <div id="safe-area-test" style="position: fixed; bottom: 0; height: env(safe-area-inset-bottom);"></div>
+  <div class="page-body">
+    <div class="side-content">
       
+    </div>
+    <div class="side-content">
+      
+    </div>
+    <div id="content-outer" class="">
+      <main id="content-inner" class="content-inner">
+        <article id="page" class="article layout-style-editorial">
+  
+  <h1 class="post-title">TETice 的图片库</h1>
+  
+  <div id="page-content">
+    <div class="lang-content" data-lang-content="zh-CN">这里会自动收集文章里的封面、正文配图和图片组，也可以作为长期整理照片与截图的索引页。</div>
 
-<div class="gallery-page view-gallery">
-  <div class="gallery-hero">
-    <img class="gallery-hero-image" src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260321200226.jpg" alt="TETice 的图片库">
+<details lang="en"><summary>English</summary>This page automatically collects covers, inline images, and image groups from posts, and also works as a long-term index for photos and screenshots.</details>
+<section><h2><a href="/2026/12/02/余姚自驾/">余姚自驾</a></h2><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/20251213_124115.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_124115.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_084907.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_084907.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/wx_camera_1765593716657.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/wx_camera_1765593716657.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/20251213_102610.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_102610.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_103656.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_103656.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/wx_camera_1765595890240.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/wx_camera_1765595890240.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/wx_camera_1765595928743.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/wx_camera_1765595928743.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_112641.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_112641.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_113057.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_113057.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/mmexport1765603752278.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/mmexport1765603752278.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_113657.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_113657.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_123448.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_123448.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/20251213_124642.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_124642.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_132323.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_132323.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_163718.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_163718.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/20251213_170718.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_170718.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251213_190407.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251213_190407.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/Pasted%20image%2020261202145113.png" target="_blank" rel="noopener"><img src="/obsidian-assets/Pasted%20image%2020261202145113.png" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/Pasted%20image%2020261202145250.png" target="_blank" rel="noopener"><img src="/obsidian-assets/Pasted%20image%2020261202145250.png" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251214_104627.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251214_104627.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251214_105414.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251214_105414.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/20251214_105911(0).jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251214_105911(0).jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251214_110131.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251214_110131.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/20251214_110949.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251214_110949.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/20251214_164737.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/20251214_164737.jpg" alt="" loading="lazy"></a></span></div></section><section><h2><a href="/2026/03/25/死亡搁浅2记录/">死亡搁浅2记录</a></h2><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260321200226.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260321200226.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260319202006_.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260319202006_.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260320114953.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260320114953.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322111420.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322111420.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322140326.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322140326.jpg" alt="" loading="lazy"></a></span><span class="grid-item"><a href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322192651.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322192651.jpg" alt="" loading="lazy"></a></span></div><div class="image-grid"><span class="grid-item"><a href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260324222506_.jpg" target="_blank" rel="noopener"><img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260324222506_.jpg" alt="" loading="lazy"></a></span></div></section>
+  </div>
+</article>
+
+      </main>
+    </div>
   </div>
 
-  <div class="gallery-heading">
-    <h1 data-l10n-zh="TETice 的图片库" data-l10n-en="TETice Gallery">TETice 的图片库</h1>
-    <div class="gallery-heading-meta">
-      <a class="gallery-heading-type" href="/gallery/" data-l10n-zh="图库" data-l10n-en="Gallery">图库</a>
-      <span>
-        <span data-l10n-zh="约" data-l10n-en="约">约</span>
-        <span>1</span>
-        <span data-l10n-zh="分钟阅读" data-l10n-en="min read">分钟阅读</span>
-      </span>
-      <span>
-        ( 7
-        <span data-l10n-zh="张图片" data-l10n-en="images">张图片</span> )
-      </span>
-    </div>
-
-    
-      <div id="page-content" class="gallery-intro">
-        <div class="lang-content" data-lang-content="zh-CN">这里会自动收集文章里的封面、正文配图和图片组，也可以作为长期整理照片与截图的索引页。</div>
-
-<div class="lang-content" data-lang-content="en">This page automatically collects covers, inline images, and image groups from posts, and also works as a long-term index for photos and screenshots.</div>
-
-      </div>
-    
-  </div>
-
-  
-    <div class="gallery-shell has-index">
-      
-        <aside class="gallery-aside">
-          <div class="gallery-aside-inner">
-            <div class="gallery-aside-mark" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-            <ol class="gallery-index toc-list">
-              
-                
-                
-                <li class="gallery-index-item toc-item">
-                  <a class="gallery-index-link toc-link" href="#死亡搁浅2记录-1">
-                    <span class="gallery-index-name" data-l10n-zh="死亡搁浅2记录" data-l10n-en="Death Stranding 2 Notes">死亡搁浅2记录</span>
-                  </a>
-                </li>
-              
-            </ol>
-          </div>
-        </aside>
-      
-
-      <div class="gallery-main">
-        
-          
-          
-          
-          <section class="gallery-group" id="死亡搁浅2记录-1">
-            <div class="gallery-group-head">
-              <div>
-                <h2 data-l10n-zh="死亡搁浅2记录" data-l10n-en="Death Stranding 2 Notes">死亡搁浅2记录</h2>
-                
-                  <p class="gallery-group-description" data-l10n-zh="记录图片" data-l10n-en="Screenshot notes from a short Death Stranding 2 session.">记录图片</p>
-                
-              </div>
-              <div class="gallery-group-meta">
-                <span>7 <span data-l10n-zh="张图片" data-l10n-en="images">张图片</span></span>
-                
-                  <a class="inline-action" href="/2026/03/25/%E6%AD%BB%E4%BA%A1%E6%90%81%E6%B5%852%E8%AE%B0%E5%BD%95/" data-l10n-zh="查看文章" data-l10n-en="View post">查看文章</a>
-                
-              </div>
-            </div>
-
-            <div class="gallery-wall">
-              
-                <a
-                  class="gallery-item"
-                  href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260321200226.jpg"
-                  data-lightbox="gallery"
-                  data-group="site-gallery"
-                  data-caption="死亡搁浅2记录"
-                  data-caption-en="Death Stranding 2 Notes">
-                  <img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260321200226.jpg" alt="死亡搁浅2记录" loading="lazy">
-                </a>
-              
-                <a
-                  class="gallery-item"
-                  href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260319202006_.jpg"
-                  data-lightbox="gallery"
-                  data-group="site-gallery"
-                  data-caption="DEATH STRANDING 2_ ON THE BEACH_20260319202006_.jpg"
-                  data-caption-en="DEATH STRANDING 2_ ON THE BEACH_20260319202006_.jpg">
-                  <img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260319202006_.jpg" alt="DEATH STRANDING 2_ ON THE BEACH_20260319202006_.jpg" loading="lazy">
-                </a>
-              
-                <a
-                  class="gallery-item"
-                  href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260320114953.jpg"
-                  data-lightbox="gallery"
-                  data-group="site-gallery"
-                  data-caption="DEATH STRANDING 2_ ON THE BEACH_20260320114953.jpg"
-                  data-caption-en="DEATH STRANDING 2_ ON THE BEACH_20260320114953.jpg">
-                  <img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260320114953.jpg" alt="DEATH STRANDING 2_ ON THE BEACH_20260320114953.jpg" loading="lazy">
-                </a>
-              
-                <a
-                  class="gallery-item"
-                  href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322111420.jpg"
-                  data-lightbox="gallery"
-                  data-group="site-gallery"
-                  data-caption="DEATH STRANDING 2_ ON THE BEACH_20260322111420.jpg"
-                  data-caption-en="DEATH STRANDING 2_ ON THE BEACH_20260322111420.jpg">
-                  <img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322111420.jpg" alt="DEATH STRANDING 2_ ON THE BEACH_20260322111420.jpg" loading="lazy">
-                </a>
-              
-                <a
-                  class="gallery-item"
-                  href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322140326.jpg"
-                  data-lightbox="gallery"
-                  data-group="site-gallery"
-                  data-caption="DEATH STRANDING 2_ ON THE BEACH_20260322140326.jpg"
-                  data-caption-en="DEATH STRANDING 2_ ON THE BEACH_20260322140326.jpg">
-                  <img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322140326.jpg" alt="DEATH STRANDING 2_ ON THE BEACH_20260322140326.jpg" loading="lazy">
-                </a>
-              
-                <a
-                  class="gallery-item"
-                  href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322192651.jpg"
-                  data-lightbox="gallery"
-                  data-group="site-gallery"
-                  data-caption="DEATH STRANDING 2_ ON THE BEACH_20260322192651.jpg"
-                  data-caption-en="DEATH STRANDING 2_ ON THE BEACH_20260322192651.jpg">
-                  <img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260322192651.jpg" alt="DEATH STRANDING 2_ ON THE BEACH_20260322192651.jpg" loading="lazy">
-                </a>
-              
-                <a
-                  class="gallery-item"
-                  href="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260324222506_.jpg"
-                  data-lightbox="gallery"
-                  data-group="site-gallery"
-                  data-caption="DEATH STRANDING 2_ ON THE BEACH_20260324222506_.jpg"
-                  data-caption-en="DEATH STRANDING 2_ ON THE BEACH_20260324222506_.jpg">
-                  <img src="/obsidian-assets/assets/deathstranding/DEATH%20STRANDING%202_%20ON%20THE%20BEACH_20260324222506_.jpg" alt="DEATH STRANDING 2_ ON THE BEACH_20260324222506_.jpg" loading="lazy">
-                </a>
-              
-            </div>
-          </section>
-        
-      </div>
-    </div>
-  
-</div>
-
-    </main>
-    
-
-<footer id="footer">
+  <footer id="footer">
   <div class="footerInner">
-    <div class="footerItems">
-      <span class="footerItem">&copy; 2026 TETice</span>
-      <span class="footerItem">
-        <span data-l10n-zh="Powered by" data-l10n-en="Powered by">Powered by</span>
-        <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a>
-      </span>
-      
+    <div class="footerTop">
+      <div class="footerBrand">
+        
+        
+        
+        <p class="footerDesc">记录技术、设计和生活</p>
+        
+      </div>
+      <div class="footerLinks">
+        
+        <div class="footerLinkCol">
+          <h4>导航</h4>
+          
+            <a href="/archives/">归档</a>
+          
+            <a href="/gallery/">图库</a>
+          
+            <a href="/about/">关于我</a>
+          
+        </div>
+        
+        
+        
+        <div class="footerLinkCol">
+          <h4>订阅</h4>
+          <a href="/feed.xml" target="_blank" rel="noopener noreferrer" class="footerRssLink">
+            <svg class="rssSvg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path fill="currentColor" d="M6.18,15.64A2.18,2.18,0,0,1,8.36,17.82a2.18,2.18,0,0,1-2.18,2.18A2.18,2.18,0,0,1,4,17.82,2.18,2.18,0,0,1,6.18,15.64M4,4.44A15.56,15.56,0,0,1,19.56,20h-2.8A12.76,12.76,0,0,0,4,7.24V4.44m0,5.6A9.96,9.96,0,0,1,13.96,20h-2.8A7.16,7.16,0,0,0,4,12.84V10.04Z" />
+            </svg>
+            <span>RSS</span>
+          </a>
+        </div>
+        
+        <div class="footerLinkCol footerMetaCol">
+          <h4>关于本站</h4>
+          <span class="footerMetaText copyright">
+            <span class="copyright-popover-container">
+              <span class="copyright-trigger" role="button" tabindex="0" aria-haspopup="true" aria-label="版权协议">
+                <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M15.2 9.4a4.2 4.2 0 1 0 0 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="copyright-popover-content">
+                <span class="copyright-popover-arrow"></span>
+                <span class="copyright-popover-header">
+                  <svg class="copyright-popover-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path fill="currentColor" d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2V7h-2v2z"/>
+                  </svg>
+                  <span class="copyright-popover-title">版权协议</span>
+                </span>
+                <span class="copyright-popover-text">本网站及其所有内容都遵循创意共享署名-非商业性使用 4.0 国际许可协议。</span>
+              </span>
+            </span>&nbsp;2026 TETice
+          </span>
+          <span class="footerMetaText">
+            Powered by <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer">Hexo</a> & <a href="https://github.com/LynanBreeze/hexo-theme-linen" target="_blank" rel="noopener noreferrer">Linen</a>
+          </span>
+          
+        </div>
+      </div>
     </div>
   </div>
 </footer>
-
-  </div>
-
+  <div id="mask"></div>
+  
+  <a id="back-to-top" href="#page-top" title="返回顶部" aria-label="返回顶部"></a>
   
   
   
+  <!-- scripts list from theme config.yml -->
   
-
-  <button
-    class="back-to-top"
-    id="back-to-top"
-    type="button"
-    aria-label="回到顶部"
-    data-l10n-aria-label-zh="回到顶部"
-    data-l10n-aria-label-en="Back to top"></button>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button
-      class="lightbox-close"
-      type="button"
-      aria-label="关闭"
-      data-l10n-aria-label-zh="关闭"
-      data-l10n-aria-label-en="Close"></button>
-    <button
-      class="lightbox-nav is-prev"
-      type="button"
-      aria-label="上一张"
-      data-l10n-aria-label-zh="上一张"
-      data-l10n-aria-label-en="Previous image"></button>
-    <figure class="lightbox-stage">
-      <img class="lightbox-image" id="lightbox-image" alt="">
-      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
-    </figure>
-    <button
-      class="lightbox-nav is-next"
-      type="button"
-      aria-label="下一张"
-      data-l10n-aria-label-zh="下一张"
-      data-l10n-aria-label-en="Next image"></button>
-  </div>
-
-  <script src="/js/main.js" defer></script>
+  <script src="/linen-theme/js/linen.js?v=undefined" defer></script>
+  
+  
+  
+  <script src="/linen-theme/js/post.js?v=undefined" defer></script>
+  
+  
+  
 </body>
+
 </html>

@@ -1,0 +1,1139 @@
+/*! PhotoSwipe main CSS by Dmytro Semenov | photoswipe.com */
+
+.pswp {
+  --pswp-bg: #000;
+  --pswp-placeholder-bg: #222;
+  
+
+  --pswp-root-z-index: 100000;
+  
+  --pswp-preloader-color: rgba(79, 79, 79, 0.4);
+  --pswp-preloader-color-secondary: rgba(255, 255, 255, 0.9);
+  
+  /* defined via js:
+  --pswp-transition-duration: 333ms; */
+  
+  --pswp-icon-color: #fff;
+  --pswp-icon-color-secondary: #4f4f4f;
+  --pswp-icon-stroke-color: #4f4f4f;
+  --pswp-icon-stroke-width: 2px;
+
+  --pswp-error-text-color: var(--pswp-icon-color);
+}
+
+
+/*
+	Styles for basic PhotoSwipe (pswp) functionality (sliding area, open/close transitions)
+*/
+
+.pswp {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: var(--pswp-root-z-index);
+	display: none;
+	touch-action: none;
+	outline: 0;
+	opacity: 0.003;
+	contain: layout style size;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+/* Prevents focus outline on the root element,
+  (it may be focused initially) */
+.pswp:focus {
+  outline: 0;
+}
+
+.pswp * {
+  box-sizing: border-box;
+}
+
+.pswp img {
+  max-width: none;
+}
+
+.pswp--open {
+	display: block;
+}
+
+.pswp,
+.pswp__bg {
+	transform: translateZ(0);
+	will-change: opacity;
+}
+
+.pswp__bg {
+  opacity: 0.005;
+	background: var(--pswp-bg);
+}
+
+.pswp,
+.pswp__scroll-wrap {
+	overflow: hidden;
+}
+
+.pswp__scroll-wrap,
+.pswp__bg,
+.pswp__container,
+.pswp__item,
+.pswp__content,
+.pswp__img,
+.pswp__zoom-wrap {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.pswp__img,
+.pswp__zoom-wrap {
+	width: auto;
+	height: auto;
+}
+
+.pswp--click-to-zoom.pswp--zoom-allowed .pswp__img {
+	cursor: -webkit-zoom-in;
+	cursor: -moz-zoom-in;
+	cursor: zoom-in;
+}
+
+.pswp--click-to-zoom.pswp--zoomed-in .pswp__img {
+	cursor: move;
+	cursor: -webkit-grab;
+	cursor: -moz-grab;
+	cursor: grab;
+}
+
+.pswp--click-to-zoom.pswp--zoomed-in .pswp__img:active {
+  cursor: -webkit-grabbing;
+  cursor: -moz-grabbing;
+  cursor: grabbing;
+}
+
+/* :active to override grabbing cursor */
+.pswp--no-mouse-drag.pswp--zoomed-in .pswp__img,
+.pswp--no-mouse-drag.pswp--zoomed-in .pswp__img:active,
+.pswp__img {
+	cursor: -webkit-zoom-out;
+	cursor: -moz-zoom-out;
+	cursor: zoom-out;
+}
+
+
+/* Prevent selection and tap highlights */
+.pswp__container,
+.pswp__img,
+.pswp__button,
+.pswp__counter {
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+.pswp__item {
+	/* z-index for fade transition */
+	z-index: 1;
+	overflow: hidden;
+}
+
+.pswp__hidden {
+	display: none !important;
+}
+
+/* Allow to click through pswp__content element, but not its children */
+.pswp__content {
+  pointer-events: none;
+}
+.pswp__content > * {
+  pointer-events: auto;
+}
+
+.pswp-live-photo-wrap,
+.pswp-live-photo-img,
+.pswp-live-photo-video {
+  width: 100%;
+  height: 100%;
+}
+
+.pswp-live-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.pswp-live-photo-img,
+.pswp-live-photo-video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  user-select: none;
+}
+
+.pswp-live-photo-video {
+  opacity: 0;
+  transition: none;
+}
+
+.pswp-live-photo-wrap.is-playing .pswp-live-photo-video {
+  opacity: 1;
+}
+
+.pswp-live-photo-trigger {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 90px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: opacity ease-in-out 0.3s;
+}
+
+.pswp.is-opening-live-photo:not(.is-live-photo-trigger-visible) .pswp-live-photo-trigger {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+.pswp.is-opening-live-photo.is-live-photo-trigger-visible .pswp-live-photo-trigger {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity ease-in-out 0.3s;
+}
+
+.pswp.is-closing-live-photo .pswp-live-photo-trigger {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+.pswp-live-photo-trigger .icon-wrap {
+  width: 30px;
+  height: 30px;
+  margin-right: 5px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.pswp-live-photo-trigger .trigger-icon {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-image: url(data:image/svg+xml;base64,PHN2ZyB0PSIxNzIyMTU4NTg4MDQ1IiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjQ0MzQiPjxwYXRoIGQ9Ik01MjAuMTQ5MzMzIDg1My4yNDhhNDIuNjY2NjY3IDQyLjY2NjY2NyAwIDEgMSAyLjAwNTMzNCA4NS4zMzMzMzNMNTEyIDkzOC42NjY2NjdsLTEwLjE1NDY2Ny0wLjEyOGE0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMSAxIDIuMDA1MzM0LTg1LjMzMzMzNEw1MTIgODUzLjMzMzMzM2w4LjE0OTMzMy0wLjA4NTMzM3ogbTE2OS40NzItNDkuNzA2NjY3YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAxIDEgNDQuNTAxMzM0IDcyLjgzMiA0MjYuNDk2IDQyNi40OTYgMCAwIDEtMTcuNTc4NjY3IDEwLjE1NDY2NyA0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxLTQwLjk2LTc0Ljg4YzQuNzM2LTIuNTYgOS40MjkzMzMtNS4yOTA2NjcgMTQuMDgtOC4xMDY2Njd6IG0tNDEzLjkwOTMzMyAxNC4xNjUzMzRhNDIuNjY2NjY3IDQyLjY2NjY2NyAwIDAgMSA1OC42NjY2NjctMTQuMTY1MzM0YzQuNjA4IDIuODE2IDkuMzAxMzMzIDUuNTQ2NjY3IDE0LjA4IDguMTA2NjY3YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEtNDEuMDAyNjY3IDc0Ljg4Yy01Ljk3MzMzMy0zLjI0MjY2Ny0xMS44MTg2NjctNi42NTYtMTcuNTc4NjY3LTEwLjE1NDY2N2E0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxLTE0LjE2NTMzMy01OC42NjY2NjZ6TTUxMiAyNTZhMjU2IDI1NiAwIDEgMSAwIDUxMiAyNTYgMjU2IDAgMCAxIDAtNTEyeiBtMjk5LjY0OCA0MTkuNTg0YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEgNzQuODggNDAuOTZjLTMuMjQyNjY3IDUuOTczMzMzLTYuNjU2IDExLjgxODY2Ny0xMC4xNTQ2NjcgMTcuNTc4NjY3YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEtNzIuODMyLTQ0LjUwMTMzNGMyLjgxNi00LjYwOCA1LjU0NjY2Ny05LjMwMTMzMyA4LjEwNjY2Ny0xNC4wOHpNMTU0LjQ1MzMzMyA2NTguNjQ1MzMzYTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEgNTcuOTQxMzM0IDE2LjkzODY2N2MyLjU2IDQuNzM2IDUuMjkwNjY3IDkuNDI5MzMzIDguMTA2NjY2IDE0LjA4YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAxIDEtNzIuODMyIDQ0LjQ1ODY2NyA0MjUuNTU3MzMzIDQyNS41NTczMzMgMCAwIDEtMTAuMTU0NjY2LTE3LjU3ODY2NyA0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxIDE2LjkzODY2Ni01Ny44OTg2Njd6TTUxMiA0MjYuNjY2NjY3YTg1LjMzMzMzMyA4NS4zMzMzMzMgMCAxIDAgMCAxNzAuNjY2NjY2IDg1LjMzMzMzMyA4NS4zMzMzMzMgMCAwIDAgMC0xNzAuNjY2NjY2eiBtLTM4Mi44OTA2NjcgMzMuNDkzMzMzYTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEgNDEuNjQyNjY3IDQzLjY5MDY2N2wtMC4wNDI2NjcgMTIuMjQ1MzMzIDAuMDQyNjY3IDQuMDUzMzMzYTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEtODUuMzMzMzMzIDIuMDA1MzM0bC0wLjA0MjY2Ny0xNS4yMzIgMC4wODUzMzMtNS4xMmE0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxIDQzLjY0OC00MS42NDI2Njd6IG03NjUuNzgxMzM0IDBhNDIuNjY2NjY3IDQyLjY2NjY2NyAwIDAgMSA0My42NDggNDEuNjg1MzMzTDkzOC42NjY2NjcgNTEybC0wLjEyOCAxMC4xNTQ2NjdhNDIuNjY2NjY3IDQyLjY2NjY2NyAwIDEgMS04NS4zMzMzMzQtMi4wMDUzMzRMODUzLjMzMzMzMyA1MTJsLTAuMDg1MzMzLTguMTQ5MzMzYTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEgNDEuNjQyNjY3LTQzLjY5MDY2N3ogbS03Ny4yMjY2NjctMTg0LjQ0OGE0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxIDU4LjY2NjY2NyAxNC4xNjUzMzNjMy41NDEzMzMgNS43NiA2Ljk1NDY2NyAxMS42NDggMTAuMTk3MzMzIDE3LjU3ODY2N2E0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMSAxLTc0Ljg4IDQwLjk2IDM0MC43Nzg2NjcgMzQwLjc3ODY2NyAwIDAgMC04LjEwNjY2Ny0xNC4wOCA0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxIDE0LjE2NTMzNC01OC42MjR6TTE0Ny42MjY2NjcgMjg5Ljg3NzMzM2E0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxIDcyLjgzMiA0NC41MDEzMzRjLTIuODE2IDQuNjA4LTUuNTQ2NjY3IDkuMzAxMzMzLTguMTA2NjY3IDE0LjA4YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAxIDEtNzQuODgtNDEuMDAyNjY3YzMuMjQyNjY3LTUuOTczMzMzIDYuNjU2LTExLjgxODY2NyAxMC4xNTQ2NjctMTcuNTc4NjY3eiBtNTExLjAxODY2Ni0xMzUuNDY2NjY2YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEgNTcuODk4NjY3LTE2LjkzODY2N2M1Ljk3MzMzMyAzLjI0MjY2NyAxMS44MTg2NjcgNi42NTYgMTcuNTc4NjY3IDEwLjE1NDY2N2E0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxLTQ0LjUwMTMzNCA3Mi44MzIgMzQwLjQzNzMzMyAzNDAuNDM3MzMzIDAgMCAwLTE0LjA4LTguMTA2NjY3IDQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEtMTYuODk2LTU3Ljk0MTMzM3ogbS0zNTEuMTg5MzMzLTE2LjkzODY2N2E0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMSAxIDQwLjk2IDc0Ljg4IDM0MC43MzYgMzQwLjczNiAwIDAgMC0xNC4wOCA4LjEwNjY2N0E0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxIDI4OS45MiAxNDcuNjI2NjY3YzUuNzYtMy40OTg2NjcgMTEuNjQ4LTYuOTEyIDE3LjU3ODY2Ny0xMC4xNTQ2Njd6TTUxMiA4NS4zMzMzMzNsMTAuMTU0NjY3IDAuMTI4YTQyLjY2NjY2NyA0Mi42NjY2NjcgMCAwIDEtMi4wMDUzMzQgODUuMzMzMzM0TDUxMiAxNzAuNjY2NjY3bC04LjE0OTMzMyAwLjA4NTMzM2E0Mi42NjY2NjcgNDIuNjY2NjY3IDAgMCAxLTIuMDA1MzM0LTg1LjMzMzMzM0w1MTIgODUuMzMzMzMzeiIgcC1pZD0iNDQzNSIgZmlsbD0iIzIzMjMyMyI+PC9wYXRoPjwvc3ZnPg==);
+  background-size: cover;
+  background-position: center;
+  animation: pswp-live-photo-spin 5s linear infinite;
+  animation-play-state: paused;
+  opacity: 0;
+  transition: opacity ease-in 0.5s;
+}
+
+.pswp-live-photo-trigger .trigger-icon.ready {
+  opacity: 1;
+}
+
+.pswp-live-photo-trigger .progress-circle {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-block;
+  line-height: 0;
+  transform: translate(-50%, -50%);
+}
+
+.pswp-live-photo-trigger .progress-circle svg {
+  display: block;
+}
+
+.pswp-live-photo-trigger .progress-circle.loaded {
+  animation: pswp-live-photo-fade-out ease 2s;
+  animation-fill-mode: forwards;
+}
+
+.pswp-live-photo-trigger .progress-circle circle:last-child {
+  stroke-dasharray: 69.115px;
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.pswp-live-photo-trigger .trigger-text {
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #232323;
+  user-select: none;
+}
+
+.pswp-live-photo-wrap.is-playing .pswp-live-photo-trigger .trigger-icon {
+  animation-play-state: running;
+}
+
+@keyframes pswp-live-photo-spin {
+  0% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: 180deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+@keyframes pswp-live-photo-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .pswp-live-photo-trigger {
+    transform: scale(0.8);
+    transform-origin: 0 0;
+  }
+}
+
+
+/*
+
+  PhotoSwipe UI
+
+*/
+
+/*
+	Error message appears when image is not loaded
+	(JS option errorMsg controls markup)
+*/
+.pswp__error-msg-container {
+  display: grid;
+}
+.pswp__error-msg {
+	margin: auto;
+	font-size: 1em;
+	line-height: 1;
+	color: var(--pswp-error-text-color);
+}
+
+/*
+class pswp__hide-on-close is applied to elements that
+should hide (for example fade out) when PhotoSwipe is closed
+and show (for example fade in) when PhotoSwipe is opened
+ */
+.pswp .pswp__hide-on-close {
+	opacity: 0.005;
+	will-change: opacity;
+	transition: opacity var(--pswp-transition-duration) cubic-bezier(0.4, 0, 0.22, 1);
+	z-index: 10; /* always overlap slide content */
+	pointer-events: none; /* hidden elements should not be clickable */
+}
+
+/* class pswp--ui-visible is added when opening or closing transition starts */
+.pswp--ui-visible .pswp__hide-on-close {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* <button> styles, including css reset */
+.pswp__button {
+	position: relative;
+	display: block;
+	width: 50px;
+	height: 60px;
+	padding: 0;
+	margin: 0;
+	overflow: hidden;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	opacity: 0.85;
+	-webkit-appearance: none;
+	-webkit-touch-callout: none;
+}
+
+.pswp__button:hover,
+.pswp__button:active,
+.pswp__button:focus {
+  transition: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.pswp__button:disabled {
+  opacity: 0.3;
+  cursor: auto;
+}
+
+.pswp__icn {
+  fill: var(--pswp-icon-color);
+  color: var(--pswp-icon-color-secondary);
+}
+
+.pswp__icn {
+  position: absolute;
+  top: 14px;
+  left: 9px;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pswp__icn-shadow {
+  stroke: var(--pswp-icon-stroke-color);
+  stroke-width: var(--pswp-icon-stroke-width);
+  fill: none;
+}
+
+.pswp__icn:focus {
+	outline: 0;
+}
+
+/*
+	div element that matches size of large image,
+	large image loads on top of it,
+	used when msrc is not provided
+*/
+div.pswp__img--placeholder,
+.pswp__img--with-bg {
+	background: var(--pswp-placeholder-bg);
+}
+
+img.pswp__img--placeholder {
+	object-fit: cover;
+	background: var(--pswp-placeholder-bg);
+}
+
+.pswp__top-bar {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 60px;
+	display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+	z-index: 10;
+
+	/* allow events to pass through top bar itself */
+	pointer-events: none !important;
+}
+.pswp__top-bar > * {
+  pointer-events: auto;
+  /* this makes transition significantly more smooth,
+     even though inner elements are not animated */
+  will-change: opacity;
+}
+
+
+/*
+
+  Close button
+
+*/
+.pswp__button--close {
+  margin-right: 6px;
+}
+
+
+/*
+
+  Arrow buttons
+
+*/
+.pswp__button--arrow {
+  position: absolute;
+  top: 0;
+  width: 75px;
+  height: 100px;
+  top: 50%;
+  margin-top: -50px;
+}
+
+.pswp__button--arrow:disabled {
+  display: none;
+  cursor: default;
+}
+
+.pswp__button--arrow .pswp__icn {
+  top: 50%;
+  margin-top: -30px;
+  width: 60px;
+  height: 60px;
+  background: none;
+  border-radius: 0;
+}
+
+.pswp--one-slide .pswp__button--arrow {
+  display: none;
+}
+
+/* hide arrows on touch screens */
+.pswp--touch .pswp__button--arrow {
+  visibility: hidden;
+}
+
+/* show arrows only after mouse was used */
+.pswp--has_mouse .pswp__button--arrow {
+  visibility: visible;
+}
+
+.pswp__button--arrow--prev {
+  right: auto;
+  left: 0px;
+}
+
+.pswp__button--arrow--next {
+  right: 0px;
+}
+.pswp__button--arrow--next .pswp__icn {
+  left: auto;
+  right: 14px;
+  /* flip horizontally */
+  transform: scale(-1, 1);
+}
+
+/*
+
+  Zoom button
+
+*/
+.pswp__button--zoom {
+  display: none;
+}
+
+.pswp--zoom-allowed .pswp__button--zoom {
+  display: block;
+}
+
+/* "+" => "-" */
+.pswp--zoomed-in .pswp__zoom-icn-bar-v {
+  display: none;
+}
+
+
+/*
+
+  Loading indicator
+
+*/
+.pswp__preloader {
+  position: relative;
+  overflow: hidden;
+  width: 50px;
+  height: 60px;
+  margin-right: auto;
+}
+
+.pswp__preloader .pswp__icn {
+  opacity: 0;
+  transition: opacity 0.2s linear;
+  animation: pswp-clockwise 600ms linear infinite;
+}
+
+.pswp__preloader--active .pswp__icn {
+  opacity: 0.85;
+}
+
+@keyframes pswp-clockwise {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+/*
+
+  "1 of 10" counter
+
+*/
+.pswp__counter {
+  height: 30px;
+  margin-top: 15px;
+  margin-inline-start: 20px;
+  font-size: 14px;
+  line-height: 30px;
+  color: var(--pswp-icon-color);
+  text-shadow: 1px 1px 3px var(--pswp-icon-color-secondary);
+  opacity: 0.85;
+}
+
+.pswp--one-slide .pswp__counter {
+  display: none;
+}
+
+.pswp {
+  --pswp-bg: var(--linen-bg, #fcfbf8);
+  --pswp-placeholder-bg: var(--linen-surface, #f4f2ec);
+  --pswp-icon-color: var(--linen-ink, #22211f);
+  --pswp-icon-color-secondary: var(--linen-ink-muted, #6f6b64);
+}
+
+.pswp__top-bar {
+  height: auto;
+  padding: 12px 14px 0;
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  align-items: center;
+  gap: 8px;
+}
+
+.pswp__preloader {
+  width: 36px;
+  height: 36px;
+}
+
+.pswp__preloader .pswp__icn {
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+}
+
+.pswp__counter {
+  height: 36px;
+  margin: 0;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--linen-radius-md, 4px);
+  background: var(--linen-bg-translucent, rgba(252, 251, 248, 0.88));
+  border: 1px solid var(--linen-border-subtle, rgba(34, 33, 31, 0.07));
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  font-family:
+    "SF Mono",
+    SFMono-Regular,
+    ui-monospace,
+    Menlo,
+    monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--linen-ink-muted, #6f6b64);
+  text-shadow: none;
+}
+
+.pswp__button--close,
+.pswp__button--zoom,
+.pswp__button--info-button,
+.pswp__button--arrow {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--linen-radius-md, 4px);
+  background: var(--linen-bg-translucent, rgba(252, 251, 248, 0.88));
+  border: 1px solid var(--linen-border, rgba(34, 33, 31, 0.11));
+  box-shadow: 0 4px 14px var(--linen-shadow-color, rgba(34, 33, 31, 0.08));
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  color: var(--linen-ink, #22211f);
+  transition:
+    opacity var(--pswp-transition-duration) cubic-bezier(0.4, 0, 0.22, 1),
+    color 180ms var(--linen-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 180ms var(--linen-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 180ms var(--linen-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.pswp__button--close:focus,
+.pswp__button--zoom:focus,
+.pswp__button--info-button:focus,
+.pswp__button--arrow:focus {
+  padding: 0;
+  background: var(--linen-bg-translucent, rgba(252, 251, 248, 0.88));
+  border: 1px solid var(--linen-border, rgba(34, 33, 31, 0.11));
+  box-shadow: 0 4px 14px var(--linen-shadow-color, rgba(34, 33, 31, 0.08));
+}
+
+.pswp__button--zoom {
+  display: none;
+}
+
+.pswp--zoom-allowed .pswp__button--zoom {
+  display: inline-flex;
+}
+
+.pswp__button--arrow {
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+}
+
+.pswp__button--arrow:disabled,
+.pswp--one-slide .pswp__button--arrow {
+  display: none;
+}
+
+.pswp__button--arrow--prev {
+  left: 14px;
+}
+
+.pswp__button--arrow--next {
+  right: 14px;
+}
+
+@media (hover: hover) {
+  .pswp__button--close:hover,
+  .pswp__button--zoom:hover,
+  .pswp__button--info-button:hover,
+  .pswp__button--arrow:hover {
+    color: var(--linen-accent, #a8452e);
+    border-color: var(--linen-accent-border, rgba(168, 69, 46, 0.28));
+    background: var(--linen-bg-elevated, #ffffff);
+    box-shadow: 0 4px 14px var(--linen-shadow-color, rgba(34, 33, 31, 0.08));
+  }
+}
+
+.pswp__button--close:active,
+.pswp__button--zoom:active,
+.pswp__button--info-button:active,
+.pswp__button--info-button.is-active,
+.pswp__button--arrow:active {
+  color: var(--linen-accent, #a8452e);
+  border-color: var(--linen-accent-border, rgba(168, 69, 46, 0.28));
+  background: var(--linen-bg-elevated, #ffffff);
+  box-shadow: 0 4px 14px var(--linen-shadow-color, rgba(34, 33, 31, 0.08));
+}
+
+.pswp .pswp__hide-on-close {
+  opacity: 0.005;
+}
+
+.pswp--ui-visible .pswp__hide-on-close {
+  opacity: 1;
+}
+
+.pswp__button--close:focus-visible,
+.pswp__button--zoom:focus-visible,
+.pswp__button--info-button:focus-visible,
+.pswp__button--arrow:focus-visible {
+  outline: 2px solid var(--linen-accent-focus, rgba(168, 69, 46, 0.45));
+  outline-offset: 2px;
+}
+
+.pswp__button--close .pswp__icn,
+.pswp__button--zoom .pswp__icn,
+.pswp__button--info-button .pswp__icn,
+.pswp__button--arrow .pswp__icn {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  color: currentColor;
+  stroke: currentColor;
+}
+
+.pswp__button--arrow .pswp__icn {
+  width: 20px;
+  height: 20px;
+}
+
+.pswp__button--arrow--next .pswp__icn {
+  transform: none;
+}
+
+.pswp__iframe-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pswp__iframe-container iframe {
+  background: #444;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  outline: none;
+}
+
+/* macOS Photos-inspired Photo Info Panel */
+.pswp__info-panel {
+  position: absolute;
+  top: calc(56px + env(safe-area-inset-top, 0px));
+  right: 14px;
+  z-index: 25;
+  width: min(320px, calc(100vw - 28px));
+  max-height: calc(100vh - 84px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: var(--linen-bg-translucent, rgba(252, 251, 248, 0.92));
+  border: 1px solid var(--linen-border, rgba(34, 33, 31, 0.12));
+  box-shadow:
+    0 12px 34px var(--linen-shadow-color, rgba(34, 33, 31, 0.14)),
+    0 1px 2px var(--linen-border-subtle, rgba(34, 33, 31, 0.06));
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  color: var(--linen-ink, #22211f);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -6px, 0) scale(0.98);
+  transform-origin: top right;
+  transition:
+    opacity 180ms var(--linen-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 180ms var(--linen-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0s linear 180ms;
+  overflow: hidden;
+  contain: layout style;
+  will-change: opacity, transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.pswp__info-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 180ms var(--linen-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 180ms var(--linen-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0s;
+}
+
+.pswp-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 9px 14px;
+  border-bottom: 1px solid var(--linen-border-subtle, rgba(34, 33, 31, 0.08));
+}
+
+.pswp-info-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--linen-ink-muted, #6f6b64);
+}
+
+.pswp-info-close {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--linen-ink-muted, #6f6b64);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.pswp-info-close:hover {
+  background: var(--linen-surface, rgba(34, 33, 31, 0.06));
+  color: var(--linen-ink, #22211f);
+}
+
+.pswp-info-body {
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pswp-info-head-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pswp-info-filename {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--linen-ink, #22211f);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pswp-info-date {
+  font-size: 12px;
+  color: var(--linen-ink-muted, #6f6b64);
+  font-variant-numeric: tabular-nums;
+}
+
+.pswp-info-card {
+  border-radius: 9px;
+  background: var(--linen-surface, rgba(34, 33, 31, 0.045));
+  border: 1px solid var(--linen-border-subtle, rgba(34, 33, 31, 0.08));
+  overflow: hidden;
+}
+
+.pswp-info-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px 6px;
+}
+
+.pswp-info-card-top:last-child {
+  padding-bottom: 10px;
+}
+
+.pswp-info-gear {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pswp-info-camera {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--linen-ink, #22211f);
+  word-break: break-word;
+}
+
+.pswp-info-lens {
+  font-size: 12px;
+  color: var(--linen-ink-muted, #6f6b64);
+  word-break: break-word;
+}
+
+.pswp-info-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.pswp-info-tag {
+  font-size: 10.5px;
+  line-height: 1.2;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--linen-border, rgba(34, 33, 31, 0.14));
+  color: var(--linen-ink-muted, #6f6b64);
+  white-space: nowrap;
+}
+
+.pswp-info-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 11px 9px;
+  font-size: 11.5px;
+  color: var(--linen-ink-muted, #6f6b64);
+  font-variant-numeric: tabular-nums;
+}
+
+.pswp-info-meta-row:first-child {
+  padding-top: 9px;
+}
+
+.pswp-info-meta-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pswp-info-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pswp-info-pill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--linen-border, rgba(34, 33, 31, 0.12));
+  color: var(--linen-ink, #22211f);
+}
+
+.pswp-info-pill--hdr {
+  background: var(--linen-accent-soft, rgba(168, 69, 46, 0.14));
+  color: var(--linen-accent, #a8452e);
+}
+
+.pswp-info-pill--live {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pswp-info-live-icn {
+  display: block;
+  flex-shrink: 0;
+}
+
+.pswp-info-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 8px 11px;
+  border-top: 1px solid var(--linen-border-subtle, rgba(34, 33, 31, 0.08));
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--linen-ink, #22211f);
+}
+
+.pswp-info-spec-cell {
+  white-space: nowrap;
+}
+
+.pswp-info-section {
+  padding-top: 8px;
+  border-top: 1px solid var(--linen-border-subtle, rgba(34, 33, 31, 0.08));
+}
+
+.pswp-info-caption {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--linen-ink, #22211f);
+  white-space: pre-wrap;
+}
+
+.pswp-info-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pswp-info-kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11.5px;
+}
+
+.pswp-info-kv > span:first-child {
+  color: var(--linen-ink-muted, #6f6b64);
+  flex-shrink: 0;
+}
+
+.pswp-info-kv > span:last-child {
+  color: var(--linen-ink, #22211f);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pswp-info-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.pswp-info-pin {
+  flex-shrink: 0;
+  color: var(--linen-accent, #a8452e);
+}
+
+.pswp-info-location-link {
+  color: var(--linen-ink, #22211f);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--linen-border, rgba(34, 33, 31, 0.28));
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.pswp-info-location-link:hover {
+  color: var(--linen-accent, #a8452e);
+  border-bottom-color: var(--linen-accent, #a8452e);
+}
+
+.pswp-info-location-text {
+  color: var(--linen-ink, #22211f);
+}
+
+.pswp-info-status {
+  font-size: 12px;
+  color: var(--linen-ink-muted, #6f6b64);
+  text-align: center;
+  padding: 4px 0;
+}
+
+@media (max-width: 600px) {
+  .pswp__info-panel {
+    top: auto;
+    right: 10px;
+    left: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 62vh;
+    background: var(--linen-bg-sheet, rgba(252, 251, 248, 0.96));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: translate3d(0, 20px, 0);
+    transform-origin: bottom center;
+    transition:
+      opacity 200ms cubic-bezier(0.32, 0.72, 0, 1),
+      transform 220ms cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s linear 220ms;
+  }
+
+  .pswp__info-panel.is-open {
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 220ms cubic-bezier(0.32, 0.72, 0, 1),
+      transform 280ms cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s;
+  }
+}
